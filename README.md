@@ -2,7 +2,7 @@
 
 [Deutsch](README.de.md)
 
-Reports **From / To / Subject** of the focused Thunderbird window (reading or composing a mail) to the local **ManicTime** client, so it shows up on the Documents timeline. Optional: shorten the subject to a maximum number of characters (add-on settings). English and German UI.
+ManicTime Tracker for Thunderbird reports **From / To / Subject** of the focused Thunderbird window (reading or composing a mail) to the local **ManicTime** client, so it shows up on the Documents timeline. Optional: shorten the subject to a maximum number of characters (add-on settings). English and German UI.
 
 ## Usage
 1. Install and run the **ManicTime** client on the same computer. Thunderbird itself needs no setup.

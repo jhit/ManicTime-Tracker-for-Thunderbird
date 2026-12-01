@@ -2,7 +2,7 @@
 
 [English](README.md)
 
-Meldet **Absender / Empfänger / Betreff** des aktiven Thunderbird-Fensters (Mail lesen oder verfassen) an den lokalen **ManicTime**-Client, sodass sie auf der Dokumente-Zeitleiste erscheinen. Optional kann der Betreff in den Add-on-Einstellungen auf eine maximale Zeichenzahl gekürzt werden. Oberfläche auf Deutsch und Englisch.
+ManicTime Tracker für Thunderbird meldet **Absender / Empfänger / Betreff** des aktiven Thunderbird-Fensters (Mail lesen oder verfassen) an den lokalen **ManicTime**-Client, sodass sie auf der Dokumente-Zeitleiste erscheinen. Optional kann der Betreff in den Add-on-Einstellungen auf eine maximale Zeichenzahl gekürzt werden. Oberfläche auf Deutsch und Englisch.
 
 ## Bedienung
 1. Den **ManicTime**-Client auf demselben Rechner installieren und starten. In Thunderbird ist nichts einzurichten.
