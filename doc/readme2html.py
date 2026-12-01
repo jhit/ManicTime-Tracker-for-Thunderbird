@@ -4,6 +4,7 @@
 """Converts Markdown files into the restricted HTML that addons.thunderbird.net
 (AMO) accepts:
     README.md        -> doc/README.html   (add-on description)
+    README.de.md     -> doc/README.de.html (German add-on description)
     test/TESTING.md  -> doc/TESTING.html  (test instructions for reviewers)
 
     python3 doc/readme2html.py              # all of the above
@@ -11,7 +12,8 @@
 
 AMO allows only: <a href title> <abbr title> <acronym title> <b> <blockquote>
 <code> <em> <i> <li> <ol> <strong> <ul>. No headings and no paragraphs, so:
-- the H1 (the title, shown by AMO anyway) is dropped,
+- the H1 (the title, shown by AMO anyway) and the link to the other language
+  version of the README are dropped,
 - other headings become <b>Heading</b>,
 - paragraphs are separated by a blank line (AMO turns newlines into breaks),
 - each list is written on a single line, so AMO adds no extra breaks in it,
@@ -29,7 +31,8 @@ from pathlib import Path
 
 REPO_URL = "https://github.com/jhit/ManicTime-Tracker-for-Thunderbird/blob/main/"
 ROOT = Path(__file__).resolve().parent.parent
-FILES = [("README.md", "doc/README.html"), ("test/TESTING.md", "doc/TESTING.html")]
+FILES = [("README.md", "doc/README.html"), ("README.de.md", "doc/README.de.html"),
+         ("test/TESTING.md", "doc/TESTING.html")]
 
 base_url = REPO_URL  # GitHub URL of the source file's folder, for relative links
 
@@ -73,6 +76,7 @@ def code(text):
 
 LIST_RE = re.compile(r"^( *)([-*]|\d+\.) +(.*)$")
 FENCE_RE = re.compile(r"^ *```")
+LANG_LINK_RE = re.compile(r"^\[(Deutsch|English)\]\(README(\.de)?\.md\)\s*$")
 
 
 def read_fence(lines, i):
@@ -118,6 +122,9 @@ def convert(md):
         if h:
             if len(h.group(1)) > 1:
                 blocks.append("<b>" + inline(h.group(2)) + "</b>")
+            i += 1
+            continue
+        if LANG_LINK_RE.match(line):  # link to the other language version
             i += 1
             continue
         if FENCE_RE.match(line):

@@ -27,10 +27,11 @@ Wird keine Mail gelesen oder verfasst, werden alle Felder als `null` gesendet.
 Mail-Daten werden nur an `127.0.0.1` gesendet (ManicTime auf dem eigenen Rechner). Das Add-on hat darüber hinaus keinen Netzwerkzugriff und speichert nur die Einstellung für die Betreff-Länge. Es wird nichts an den Entwickler oder Dritte übertragen.
 
 ## Installation
-Die signierte `.xpi` in Thunderbird installieren: Add-ons → ⚙ → Add-on aus Datei installieren. Unsignierte Builds brauchen `xpinstall.signatures.required=false` oder *Add-ons debuggen → Temporäres Add-on laden* (`src/manifest.json`).
+Das Add-on von der offiziellen Thunderbird-Add-ons-Seite installieren: <https://addons.thunderbird.net/en-US/thunderbird/addon/manictime-tracker/> (oder in Thunderbird: *Extras → Add-ons und Themes*, nach „ManicTime Tracker“ suchen). Die geprüften Releases gibt es nur dort, nicht auf GitHub. Die heruntergeladene Add-on-Datei lässt sich über *Extras → Add-ons und Themes → ⚙ → Add-on aus Datei installieren* einspielen.
 
 ## Hinweise
-- Getestet unter Linux (GNOME/Wayland mit der ManicTime-GNOME-Erweiterung) unter Windows und unter macOS (15.8.3 auf einem Mac mini 2018). Hat der Thunderbird-Prozess einen anderen Namen (Flatpak/Snap), `PROCESS_NAMES` in `src/background.js` anpassen.
+- Getestet unter Linux (GNOME/Wayland mit der ManicTime-GNOME-Erweiterung) unter Windows und unter macOS (15.8.3 auf einem Mac mini 2018).
+- Unter Linux getestete Thunderbird-Versionen: 115, 153.8.0esr, 160, 161.
 - Unabhängig von ManicTime / Finkit entwickelt. Name und Icon von ManicTime werden mit Erlaubnis des ManicTime-Entwicklers verwendet. Die verwendete Socket-Schnittstelle ist nicht dokumentiert und kann sich ändern.
 
 ## Lizenz

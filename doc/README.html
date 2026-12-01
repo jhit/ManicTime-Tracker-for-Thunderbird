@@ -1,5 +1,3 @@
-<a href="https://github.com/jhit/ManicTime-Tracker-for-Thunderbird/blob/main/README.de.md">Deutsch</a>
-
 Reports <strong>From / To / Subject</strong> of the focused Thunderbird window (reading or composing a mail) to the local <strong>ManicTime</strong> client, so it shows up on the Documents timeline. Optional: shorten the subject to a maximum number of characters (add-on settings). English and German UI.
 
 <b>Usage</b>
@@ -18,10 +16,10 @@ If no mail is being read or composed, all fields are sent as <code>null</code>.
 Mail data is sent only to <code>127.0.0.1</code> (ManicTime on your own machine). The add-on has no network access beyond that and stores only the subject-length setting. Nothing is sent to the developer or any third party.
 
 <b>Install</b>
-Install the signed <code>.xpi</code> via Thunderbird → Add-ons → ⚙ → Install Add-on From File. Unsigned builds need <code>xpinstall.signatures.required=false</code> or <em>Debug Add-ons → Load Temporary Add-on</em> (<code>src/manifest.json</code>).
+Install the add-on from the official Thunderbird add-ons site: <a href="https://addons.thunderbird.net/en-US/thunderbird/addon/manictime-tracker/">https://addons.thunderbird.net/en-US/thunderbird/addon/manictime-tracker/</a> (or in Thunderbird: <em>Tools → Add-ons and Themes</em>, search for "ManicTime Tracker"). The reviewed releases are available only there, not on GitHub. The downloaded add-on file can be installed via <em>Tools → Add-ons and Themes → ⚙ → Install Add-on From File</em>.
 
 <b>Notes</b>
-<ul><li>Tested on Linux (GNOME/Wayland with the ManicTime GNOME extension) on Windows and on macOS (15.8.3 on a Mac mini 2018). If your Thunderbird process has another name (Flatpak/Snap), edit <code>PROCESS_NAMES</code> in <code>src/background.js</code>.</li><li>Developed independently of ManicTime / Finkit. The ManicTime name and icon are used with permission of the ManicTime developer. The socket interface used is undocumented and may change.</li></ul>
+<ul><li>Tested on Linux (GNOME/Wayland with the ManicTime GNOME extension) on Windows and on macOS (15.8.3 on a Mac mini 2018).</li><li>Thunderbird versions tested on Linux: 115, 153.8.0esr, 160, 161.</li><li>Developed independently of ManicTime / Finkit. The ManicTime name and icon are used with permission of the ManicTime developer. The socket interface used is undocumented and may change.</li></ul>
 
 <b>License</b>
 Copyright (C) 2026 Jürgen Hörmann. Licensed under the <strong>GNU General Public License v3.0 or later</strong> – see <code>LICENSE</code>.

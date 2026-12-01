@@ -1,0 +1,25 @@
+Meldet <strong>Absender / Empfänger / Betreff</strong> des aktiven Thunderbird-Fensters (Mail lesen oder verfassen) an den lokalen <strong>ManicTime</strong>-Client, sodass sie auf der Dokumente-Zeitleiste erscheinen. Optional kann der Betreff in den Add-on-Einstellungen auf eine maximale Zeichenzahl gekürzt werden. Oberfläche auf Deutsch und Englisch.
+
+<b>Bedienung</b>
+<ol><li>Den <strong>ManicTime</strong>-Client auf demselben Rechner installieren und starten. In Thunderbird ist nichts einzurichten.</li><li>Das Add-on installieren. Es hat keinen Symbolleisten-Knopf und keinen Menüeintrag: Es arbeitet im Hintergrund, solange Thunderbird läuft.</li><li>Eine Mail auswählen oder öffnen oder eine neue schreiben. Nach wenigen Sekunden zeigt ManicTime sie auf der Zeitleiste <strong>Dokumente</strong> als <code>From: &lt;Absender&gt;, To: &lt;Empfänger&gt;</code> an, gruppiert nach Konto und Ordner. Der Betreff erscheint als Fenstertitel auf der Zeitleiste <strong>Anwendungen</strong>.</li><li>Optionale Einstellungen: <em>Extras → Add-ons und Themes → ManicTime-Tracker für Thunderbird → ⋯ → Einstellungen</em>. Dort lässt sich die maximale Betreff-Länge festlegen (0 = keine Begrenzung). Änderungen werden sofort gespeichert.</li></ol>
+
+Erscheint in ManicTime nichts, prüfen, ob der ManicTime-Client läuft; das Add-on verbindet sich automatisch neu.
+
+<b>Funktionsweise</b>
+Das Add-on meldet jede Mail als E-Mail-Dokument an ManicTime, im selben Format wie das ManicTime-Outlook-Plugin: <code>DocumentType</code> = <code>ManicTime/Email</code>. Es sendet die Nachricht <code>{ProcessName, Title, DocumentType, DocumentName, DocumentGroup}</code> an den lokalen Dokument-Tracker-WebSocket von ManicTime, <code>ws://127.0.0.1:42870/manictime-document/</code> (Ports 42870–42879). Bis 1.14 nutzte es stattdessen das Format der Browser-Erweiterungen (<code>{ProcessName, Title, Url, IsPrivate}</code> mit einer fiktiven Web-URL).
+
+<ul><li><code>Title</code> ist der Betreff. Er ist der Fenstertitel auf der Anwendungen-Zeitleiste.</li><li><code>DocumentName</code> lautet <code>From: &lt;Absender&gt;, To: &lt;Empfänger&gt;</code>. Das ist der Eintrag auf der Dokumente-Zeitleiste.</li><li><code>DocumentGroup</code> ist <code>&lt;Konto&gt;/&lt;Ordner&gt;</code>, z. B. <code>myAccount/INBOX</code> (Konto = Name des Thunderbird-Mailkontos). Danach werden die Einträge auf der Dokumente-Zeitleiste gruppiert.<ul><li>Beim Verfassen: <code>&lt;Konto&gt;/compose</code>.</li><li>Mail in einem Suchordner, vereinigten Ordner oder Schlagwort-Ordner: <code>&lt;Konto&gt;/virtual/&lt;Name&gt;</code>, <code>&lt;Konto&gt;/unified/&lt;Name&gt;</code> bzw. <code>&lt;Konto&gt;/tag/&lt;Name&gt;</code>.</li></ul></li></ul>
+
+Wird keine Mail gelesen oder verfasst, werden alle Felder als <code>null</code> gesendet.
+
+<b>Datenschutz</b>
+Mail-Daten werden nur an <code>127.0.0.1</code> gesendet (ManicTime auf dem eigenen Rechner). Das Add-on hat darüber hinaus keinen Netzwerkzugriff und speichert nur die Einstellung für die Betreff-Länge. Es wird nichts an den Entwickler oder Dritte übertragen.
+
+<b>Installation</b>
+Das Add-on von der offiziellen Thunderbird-Add-ons-Seite installieren: <a href="https://addons.thunderbird.net/en-US/thunderbird/addon/manictime-tracker/">https://addons.thunderbird.net/en-US/thunderbird/addon/manictime-tracker/</a> (oder in Thunderbird: <em>Extras → Add-ons und Themes</em>, nach „ManicTime Tracker“ suchen). Die geprüften Releases gibt es nur dort, nicht auf GitHub. Die heruntergeladene Add-on-Datei lässt sich über <em>Extras → Add-ons und Themes → ⚙ → Add-on aus Datei installieren</em> einspielen.
+
+<b>Hinweise</b>
+<ul><li>Getestet unter Linux (GNOME/Wayland mit der ManicTime-GNOME-Erweiterung) unter Windows und unter macOS (15.8.3 auf einem Mac mini 2018).</li><li>Unter Linux getestete Thunderbird-Versionen: 115, 153.8.0esr, 160, 161.</li><li>Unabhängig von ManicTime / Finkit entwickelt. Name und Icon von ManicTime werden mit Erlaubnis des ManicTime-Entwicklers verwendet. Die verwendete Socket-Schnittstelle ist nicht dokumentiert und kann sich ändern.</li></ul>
+
+<b>Lizenz</b>
+Copyright (C) 2026 Jürgen Hörmann. Lizenziert unter der <strong>GNU General Public License v3.0 oder später</strong> – siehe <code>LICENSE</code>.
